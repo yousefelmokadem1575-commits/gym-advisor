@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; --accent: #e8232a; --brand: #e8232a; }
+html, body, #root { min-height: 100%; }
+body {
+  background:
+    #050506;
+  color: #ECECEF;
+  font-family: Inter, Cairo, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.25;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 1 55 16.5v31L28 63 1 47.5v-31z M28 63v33 M1 47.5 28 63 M55 47.5 28 63' fill='none' stroke='%23ffffff' stroke-opacity='0.035' stroke-width='1'/%3E%3C/svg%3E");
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 70%); mask-image: linear-gradient(180deg, #000, transparent 70%);
+}
+[dir="rtl"] body, [dir="rtl"] { font-family: Cairo, Inter, system-ui, sans-serif; }
+
+@layer components {
+  /* flat near-black surfaces, thin hairline borders, pill buttons (reference: WHOOP-style app) */
+  .card { @apply rounded-[20px] border border-white/[0.08] bg-[#111113]; }
+  .card-pad { @apply p-5 lg:p-6; }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[13px] font-bold tracking-wide transition active:scale-[0.97] disabled:opacity-40;
+  }
+  .btn-primary { @apply btn bg-white text-[#0a0a0b]; }
+  .btn-primary:hover { background: #e4e4e7; }
+  .hex-clip { clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+  .heading-display { font-family: Inter, Cairo, sans-serif; text-transform: uppercase; letter-spacing: 0.01em; font-weight: 900; }
+  .btn-ghost {
+    @apply btn border border-white/25 bg-transparent text-white hover:border-white/50 hover:bg-white/[0.06];
+  }
+  .btn-quiet { @apply btn px-3 py-2 text-slate-300 hover:bg-white/[0.06] hover:text-white; }
+  .input {
+    @apply w-full rounded-[14px] border border-white/[0.09] bg-[#18181b] px-4 py-3 text-white outline-none transition placeholder:text-slate-600;
+    font-variant-numeric: tabular-nums;
+  }
+  .input[type="number"] { text-align: center; font-weight: 700; -moz-appearance: textfield; }
+  .input[type="number"]::-webkit-outer-spin-button, .input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .input:focus { border-color: rgba(255,255,255,0.45); box-shadow: none; background: #1d1d21; }
+  .label { @apply mb-2 block text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400; }
+  .eyebrow { @apply text-[11px] font-extrabold uppercase tracking-[0.22em]; color: var(--accent); }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full border border-white/[0.14] px-3 py-1 text-xs font-semibold; }
+  .row-item { @apply flex items-center gap-3 rounded-[14px] border border-white/[0.07] bg-[#18181b] px-4 py-3; }
+  .accent-soft { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
+  .accent-line { background: var(--accent); }
+  .hairline { @apply border-white/10; }
+}
+
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 9px; }
+::selection { background: rgba(232, 35, 42, 0.25); }
+
+@media print {
+  @page { margin: 12mm; }
+  body { background: #fff !important; color: #111 !important; }
+  .no-print { display: none !important; }
+  .print-area { color: #111 !important; }
+  .print-area .card { background: #fff !important; border: 1px solid #ccc !important; backdrop-filter: none; box-shadow: none; }
+  .print-area * { color: #111 !important; }
+  .print-area table { page-break-inside: avoid; }
+  .print-day { break-inside: avoid; }
+}
