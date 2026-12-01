@@ -5,12 +5,5 @@ services:
     plan: free
     healthCheckPath: /health
     envVars:
-      - key: DATABASE_URL
-        fromDatabase:
-          name: gym-advisor-db
-          property: connectionString
       - key: JWT_SECRET
         generateValue: true
-databases:
-  - name: gym-advisor-db
-    plan: free
